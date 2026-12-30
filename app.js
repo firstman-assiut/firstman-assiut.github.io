@@ -37,9 +37,23 @@ const ASSIUT_ZONES = {
 };
 
 const MODELS = {
+  right: {
+    name: 'هودي بوكس فت RIGHT بشريط بيج',
+    shortName: 'بوكس فت RIGHT',
+    price: 1050,
+    oldPrice: 1290,
+    description: 'هودي بقصّة بوكس فت (Box Fit) عصرية وتطريز RIGHT بارز على الصدر مع شريط بيج كوردروي على الكابيشو والأكمام وكبسولة معدنية عند الرقبة، خامة ميلتون ثقيلة معالجة ضد الوبر.',
+    colors: [
+      { id: 'right-brown', label: 'بني', hex: '#4F2D21', image: 'assets/right_brown.jpg' },
+      { id: 'right-black', label: 'أسود', hex: '#1B1B1E', image: 'assets/right_black.jpg' },
+      { id: 'right-grey', label: 'رمادي', hex: '#8E9299', image: 'assets/right_grey.jpg' },
+    ],
+  },
   'double-zip': {
     name: 'هودي أوفر سايز بسوستة دبل',
     shortName: 'سوستة دبل',
+    price: 990,
+    oldPrice: 1200,
     description: 'هودي شبابي بقصّة أوفر سايز مريحة وسوستة معدنية دبل (تُفتح من الأعلى والأسفل)، خامة ميلتون ثقيلة معالجة ضد الوبر وجيب أمامي عملي.',
     colors: [
       { id: 'zip-offwhite', label: 'أوف وايت', hex: '#EDEBE3', image: 'assets/zip_offwhite.jpg' },
@@ -52,6 +66,8 @@ const MODELS = {
   pullover: {
     name: 'هودي أوفر سايز سادة',
     shortName: 'أوفر سايز سادة',
+    price: 990,
+    oldPrice: 1200,
     description: 'هودي شبابي سادة بتصميم عصري بسيط وجيب كانجارو واسع، خامة ميلتون ثقيلة معالجة ضد الوبر ومناسبة للخروج اليومي والجامعة.',
     colors: [
       { id: 'pull-black', label: 'أسود', hex: '#1B1B1E', image: 'assets/pull_black.jpg' },
@@ -63,7 +79,7 @@ const MODELS = {
   },
 };
 
-// Flatten into 10 catalog cards (one per real uploaded photo)
+// Flatten into 13 catalog cards (one per real uploaded photo)
 const PRODUCTS = Object.entries(MODELS).flatMap(([modelKey, model]) =>
   model.colors.map((c) => ({
     id: c.id,
@@ -74,8 +90,8 @@ const PRODUCTS = Object.entries(MODELS).flatMap(([modelKey, model]) =>
     colorLabel: c.label,
     colorHex: c.hex,
     image: c.image,
-    price: STORE_CONFIG.price,
-    oldPrice: STORE_CONFIG.oldPrice,
+    price: model.price ?? STORE_CONFIG.price,
+    oldPrice: model.oldPrice ?? STORE_CONFIG.oldPrice,
     description: model.description,
   }))
 );
@@ -153,11 +169,10 @@ function renderProducts() {
     return;
   }
 
-  const discountPct = Math.round(((STORE_CONFIG.oldPrice - STORE_CONFIG.price) / STORE_CONFIG.oldPrice) * 100);
-
   grid.innerHTML = list.map((p) => {
     const model = MODELS[p.modelKey];
     const wished = state.wish.includes(p.id);
+    const discountPct = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
     return `
       <article class="product-card">
         <div class="product-media" data-open-id="${p.id}">
@@ -264,8 +279,10 @@ function openQuickView(productId) {
 function renderQuickView() {
   const model = MODELS[state.qv.modelKey];
   const color = model.colors.find((c) => c.id === state.qv.colorId) || model.colors[0];
+  const unitPrice = model.price ?? STORE_CONFIG.price;
+  const unitOldPrice = model.oldPrice ?? STORE_CONFIG.oldPrice;
   const waMsg = encodeURIComponent(
-    `أهلاً فرست مان، عايز أطلب:\n• الموديل: ${model.name}\n• اللون: ${color.label}\n• المقاس: ${state.qv.size}\n• الكمية: ${state.qv.qty}\n• السعر: ${formatPrice(STORE_CONFIG.price * state.qv.qty)}\n• الدفع عند الاستلام داخل أسيوط`
+    `أهلاً فرست مان، عايز أطلب:\n• الموديل: ${model.name}\n• اللون: ${color.label}\n• المقاس: ${state.qv.size}\n• الكمية: ${state.qv.qty}\n• السعر: ${formatPrice(unitPrice * state.qv.qty)}\n• الدفع عند الاستلام داخل أسيوط`
   );
 
   document.getElementById('qv-panel').innerHTML = `
@@ -279,8 +296,8 @@ function renderQuickView() {
           <span class="product-cat">فرست مان · أسيوط</span>
           <h3 style="margin:0.2rem 0 0.45rem;font-size:1.25rem;font-weight:800;">${escapeHTML(model.name)}</h3>
           <div class="price-row" style="padding:0;">
-            <span class="price" style="font-size:1.45rem;">${formatPrice(STORE_CONFIG.price)}</span>
-            <span class="old-price">${formatPrice(STORE_CONFIG.oldPrice)}</span>
+            <span class="price" style="font-size:1.45rem;">${formatPrice(unitPrice)}</span>
+            <span class="old-price">${formatPrice(unitOldPrice)}</span>
           </div>
         </div>
         <p style="margin:0;font-size:0.89rem;color:var(--ink-secondary);">${escapeHTML(model.description)}</p>
@@ -316,7 +333,7 @@ function renderQuickView() {
             <span>${state.qv.qty}</span>
             <button type="button" onclick="changeQvQty(1)">+</button>
           </div>
-          <button type="button" class="btn btn-dark" style="flex:1;" onclick="confirmQvAdd()">أضف للسلة — ${formatPrice(STORE_CONFIG.price * state.qv.qty)}</button>
+          <button type="button" class="btn btn-dark" style="flex:1;" onclick="confirmQvAdd()">أضف للسلة — ${formatPrice(unitPrice * state.qv.qty)}</button>
         </div>
         <a href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">اطلب القطعة مباشرة عبر واتساب</a>
       </div>
