@@ -14,7 +14,7 @@ const STORE_CONFIG = {
   price: 990,
   oldPrice: 1200,
   sizes: ['M', 'L', 'XL', '2XL'],
-  fabricNote: 'خامة ميلتون ثقيلة معالجة ضد الوبر — متاح معاينة قبل الاستلام',
+  fabricNote: 'خامة ميلتون ثقيلة معالجة ضد الوبر — المعاينة أثناء تواجد المندوب فقط (بعد مغادرته يُدفع شحن مرة أخرى) — الاستبدال خلال 14 يوم بالفاتورة',
   storageCart: 'fm_assiut_cart_v1',
   storageWish: 'fm_assiut_wish_v1',
   storageOrders: 'fm_assiut_orders_v1',
@@ -432,8 +432,10 @@ function renderDrawer() {
           <label for="co-notes">ملاحظات إضافية (اختياري)</label>
           <input id="co-notes" class="input" type="text" placeholder="مثال: التواصل قبل الوصول بنص ساعة" />
         </div>
-        <div class="specs-box">
-          <strong>طريقة الدفع:</strong> الدفع عند الاستلام (مع إمكانية معاينة الخامة والمقاس قبل الدفع).
+        <div class="specs-box" style="line-height:1.75;">
+          <div><strong>طريقة الدفع:</strong> الدفع عند الاستلام.</div>
+          <div><strong>المعاينة:</strong> أثناء تواجد المندوب فقط، أما إذا غادر المندوب فسوف يتم دفع شحن مرة أخرى.</div>
+          <div><strong>الاستبدال:</strong> التبديل خلال 14 يوم مرفق بالفاتورة الخاصة بالمحل والطلب.</div>
         </div>
         <label class="checkbox-row">
           <input id="co-confirm" type="checkbox" checked />
@@ -482,7 +484,7 @@ function renderDrawer() {
         <div><strong>الموبايل:</strong> <span dir="ltr">${escapeHTML(o.phone)}</span></div>
         <div><strong>الاستلام:</strong> ${escapeHTML(o.methodLabel)}${o.zone ? ` — ${escapeHTML(o.zone)}` : ''}</div>
         ${o.address ? `<div><strong>العنوان:</strong> ${escapeHTML(o.address)}</div>` : ''}
-        <div><strong>الدفع:</strong> الدفع عند الاستلام (متاح معاينة)</div>
+        <div><strong>الدفع:</strong> الدفع عند الاستلام (المعاينة أثناء تواجد المندوب فقط — استبدال خلال 14 يوم بالفاتورة)</div>
         <div><strong>الإجمالي:</strong> ${formatPrice(o.subtotal)}</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:0.55rem;">
@@ -529,7 +531,8 @@ window.submitOrder = function () {
     `العنوان: ${address}\n` +
     `الاسم: ${name}\n` +
     `الموبايل: ${phone}\n` +
-    `الدفع: عند الاستلام (مع معاينة قبل الاستلام)` +
+    `الدفع: عند الاستلام\n` +
+    `السياسة: المعاينة أثناء تواجد المندوب فقط (بعد المغادرة يُدفع شحن مرة أخرى) — الاستبدال خلال 14 يوم بالفاتورة` +
     (notes ? `\nملاحظات: ${notes}` : '');
 
   const order = {
