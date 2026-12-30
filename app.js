@@ -14,7 +14,7 @@ const STORE_CONFIG = {
   price: 990,
   oldPrice: 1200,
   sizes: ['M', 'L', 'XL', '2XL'],
-  fabricNote: 'خامة ميلتون ثقيلة معالجة ضد الوبر — المعاينة أثناء تواجد المندوب فقط (بعد مغادرته يُدفع شحن مرة أخرى) — الاستبدال خلال 14 يوم بالفاتورة',
+  fabricNote: 'خامة ميلتون ثقيلة معالجة ضد الوبر — المعاينة والاسترجاع أثناء تواجد المندوب فقط (مع دفع الشحن عند الاسترجاع، وبعد مغادرة المندوب يُدفع شحن مرة أخرى) — الاستبدال خلال 14 يوم بالفاتورة',
   storageCart: 'fm_assiut_cart_v1',
   storageWish: 'fm_assiut_wish_v1',
   storageOrders: 'fm_assiut_orders_v1',
@@ -435,6 +435,7 @@ function renderDrawer() {
         <div class="specs-box" style="line-height:1.75;">
           <div><strong>طريقة الدفع:</strong> الدفع عند الاستلام.</div>
           <div><strong>المعاينة:</strong> أثناء تواجد المندوب فقط، أما إذا غادر المندوب فسوف يتم دفع شحن مرة أخرى.</div>
+          <div><strong>الاسترجاع:</strong> أثناء تواجد المندوب فقط مع دفع قيمة الشحن.</div>
           <div><strong>الاستبدال:</strong> التبديل خلال 14 يوم مرفق بالفاتورة الخاصة بالمحل والطلب.</div>
         </div>
         <label class="checkbox-row">
@@ -484,7 +485,7 @@ function renderDrawer() {
         <div><strong>الموبايل:</strong> <span dir="ltr">${escapeHTML(o.phone)}</span></div>
         <div><strong>الاستلام:</strong> ${escapeHTML(o.methodLabel)}${o.zone ? ` — ${escapeHTML(o.zone)}` : ''}</div>
         ${o.address ? `<div><strong>العنوان:</strong> ${escapeHTML(o.address)}</div>` : ''}
-        <div><strong>الدفع:</strong> الدفع عند الاستلام (المعاينة أثناء تواجد المندوب فقط — استبدال خلال 14 يوم بالفاتورة)</div>
+        <div><strong>الدفع:</strong> الدفع عند الاستلام (المعاينة والاسترجاع أثناء تواجد المندوب فقط مع دفع الشحن — استبدال خلال 14 يوم بالفاتورة)</div>
         <div><strong>الإجمالي:</strong> ${formatPrice(o.subtotal)}</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:0.55rem;">
@@ -532,7 +533,7 @@ window.submitOrder = function () {
     `الاسم: ${name}\n` +
     `الموبايل: ${phone}\n` +
     `الدفع: عند الاستلام\n` +
-    `السياسة: المعاينة أثناء تواجد المندوب فقط (بعد المغادرة يُدفع شحن مرة أخرى) — الاستبدال خلال 14 يوم بالفاتورة` +
+    `السياسة: المعاينة والاسترجاع أثناء تواجد المندوب فقط (مع دفع الشحن عند الاسترجاع، وبعد المغادرة يُدفع شحن مرة أخرى) — الاستبدال خلال 14 يوم بالفاتورة` +
     (notes ? `\nملاحظات: ${notes}` : '');
 
   const order = {
